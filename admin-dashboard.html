@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Admin - SPMB SMK Unggulan</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#38BDF8',
+                        secondary: '#FFFFFF',
+                        accent: '#1E3A8A',
+                        neutralbg: '#F1F5F9',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Sidebar transition */
+        #sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-neutralbg text-gray-800 antialiased min-h-screen flex overflow-hidden">
+
+    <!-- Mobile overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-20 hidden lg:hidden"
+        onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="bg-accent text-white w-64 flex-shrink-0 fixed inset-y-0 left-0 transform -translate-x-full lg:relative lg:translate-x-0 z-30 flex flex-col transition-transform duration-300 shadow-2xl">
+        <!-- Logo -->
+        <div class="h-20 flex items-center gap-3 px-6 border-b border-blue-900">
+            <div
+                class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-poppins font-bold text-xl tracking-wide">Admin SPMB</span>
+        </div>
+
+        <!-- Links -->
+        <nav class="flex-grow py-6 px-4 space-y-2 overflow-y-auto custom-scrollbar">
+            <p class="px-2 text-xs font-semibold text-blue-300 uppercase tracking-wider mb-2">Menu Utama</p>
+
+            <a href="admin-dashboard.html"
+                class="flex items-center gap-3 px-4 py-3 bg-primary/20 text-primary rounded-xl font-medium transition-colors border border-primary/30">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dasbor
+            </a>
+
+            <a href="admin-applicants.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-users w-5 text-center"></i> Data Pendaftar
+            </a>
+
+            <a href="admin-manual.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-user-plus w-5 text-center"></i> Daftar Manual
+            </a>
+
+            <p class="px-2 text-xs font-semibold text-blue-300 uppercase tracking-wider mt-6 mb-2">Sistem</p>
+
+            <a href="admin-reports.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-file-invoice w-5 text-center"></i> Laporan
+            </a>
+
+            <a href="admin-settings.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-gear w-5 text-center"></i> Pengaturan
+            </a>
+        </nav>
+
+        <!-- User profile -->
+        <div class="p-4 border-t border-blue-900">
+            <div class="flex items-center gap-3 mb-4 px-2">
+                <img src="https://ui-avatars.com/api/?name=Admin+SPMB&background=38BDF8&color=fff" alt="Admin"
+                    class="w-10 h-10 rounded-full border-2 border-white/20">
+                <div>
+                    <p class="text-sm font-bold text-white">Super Admin</p>
+                    <p class="text-xs text-blue-300">admin@smk-unggulan</p>
+                </div>
+            </div>
+            <a href="admin-login.html"
+                class="flex items-center gap-3 px-4 py-2 text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-lg font-medium transition-colors w-full">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Keluar
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-neutralbg">
+
+        <!-- Top Header -->
+        <header class="h-20 bg-white shadow-sm flex items-center justify-between px-6 lg:px-8 z-10 shrink-0">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 hover:text-accent focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold text-accent hidden sm:block">Ringkasan Dasbor</h2>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <button
+                        class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-primary transition-colors relative">
+                        <i class="fa-regular fa-bell"></i>
+                        <span
+                            class="absolute top-2 right-2.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-6 lg:p-8 custom-scrollbar">
+
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <!-- Welcome Banner -->
+                <div
+                    class="bg-gradient-to-r from-primary to-blue-400 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden flex flex-col sm:flex-row items-center justify-between">
+                    <div class="absolute right-0 top-0 h-full w-1/3 bg-white/10 skew-x-12 transform origin-top-right">
+                    </div>
+                    <div class="relative z-10 w-full sm:w-auto text-center sm:text-left mb-4 sm:mb-0">
+                        <h2 class="text-2xl font-bold mb-1">Selamat Datang Pagi, Admin!</h2>
+                        <p class="text-blue-100 text-sm">Berikut adalah ringkasan data SPMB hari ini, <span
+                                class="font-semibold">07 Maret 2026</span>.</p>
+                    </div>
+                    <div class="relative z-10 flex gap-3 w-full sm:w-auto">
+                        <button
+                            class="flex-1 sm:flex-none bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors border border-white/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-qrcode"></i> Scan QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Widgets -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Widget 1 -->
+                    <div
+                        class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-blue-50 text-primary flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Total Pendaftar
+                            </p>
+                            <div class="flex items-baseline gap-2">
+                                <h3 class="text-2xl font-bold text-accent">1,245</h3>
+                                <span class="text-xs font-medium text-green-500 bg-green-50 px-1.5 py-0.5 rounded"><i
+                                        class="fa-solid fa-arrow-trend-up mr-1 text-[10px]"></i>12%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Widget 2 -->
+                    <div
+                        class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-green-50 text-green-500 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Diterima</p>
+                            <div class="flex items-baseline gap-2">
+                                <h3 class="text-2xl font-bold text-accent">320</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Widget 3 -->
+                    <div
+                        class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-500 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Pendaftar Hari
+                                Ini</p>
+                            <div class="flex items-baseline gap-2">
+                                <h3 class="text-2xl font-bold text-accent">84</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Widget 4 -->
+                    <div
+                        class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Sisa Kuota</p>
+                            <div class="flex items-baseline gap-2">
+                                <h3 class="text-2xl font-bold text-accent">680</h3>
+                                <span class="text-xs font-medium text-gray-400">/ 1000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+
+                    <!-- Chart Area -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                        <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                            <h3 class="font-bold text-accent text-lg">Statistik Pendaftar (Minggu Ini)</h3>
+                            <button class="text-gray-400 hover:text-primary"><i
+                                    class="fa-solid fa-ellipsis-vertical"></i></button>
+                        </div>
+                        <div class="relative h-72 w-full">
+                            <canvas id="registrationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Recent -->
+                    <div class="space-y-6">
+                        <!-- Quick Actions -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-accent text-lg mb-4">Aksi Cepat</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <a href="admin-applicants.html"
+                                    class="flex flex-col items-center justify-center gap-2 p-4 bg-gray-50 rounded-xl hover:bg-blue-50 hover:text-primary transition-colors text-gray-600 border border-gray-100">
+                                    <i class="fa-solid fa-users text-xl"></i>
+                                    <span class="text-xs font-medium text-center">Data Pendaftar</span>
+                                </a>
+                                <a href="#"
+                                    class="flex flex-col items-center justify-center gap-2 p-4 bg-gray-50 rounded-xl hover:bg-blue-50 hover:text-primary transition-colors text-gray-600 border border-gray-100">
+                                    <i class="fa-solid fa-user-plus text-xl"></i>
+                                    <span class="text-xs font-medium text-center">Tambah Manual</span>
+                                </a>
+                                <a href="admin-reports.html"
+                                    class="flex flex-col items-center justify-center gap-2 p-4 bg-gray-50 rounded-xl hover:bg-blue-50 hover:text-primary transition-colors text-gray-600 border border-gray-100">
+                                    <i class="fa-solid fa-print text-xl"></i>
+                                    <span class="text-xs font-medium text-center">Cetak Laporan</span>
+                                </a>
+                                <a href="admin-settings.html"
+                                    class="flex flex-col items-center justify-center gap-2 p-4 bg-gray-50 rounded-xl hover:bg-blue-50 hover:text-primary transition-colors text-gray-600 border border-gray-100">
+                                    <i class="fa-solid fa-gear text-xl"></i>
+                                    <span class="text-xs font-medium text-center">Pengaturan</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Mini Status -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-accent text-lg mb-4">Status Pendaftaran</h3>
+                            <div
+                                class="flex items-center justify-between p-4 bg-green-50 rounded-xl border border-green-100 mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="font-medium text-green-800 text-sm">Pendaftaran DIBUKA</span>
+                                </div>
+                                <span
+                                    class="bg-white text-green-600 px-2 py-1 rounded text-xs font-bold border border-green-200">Aktif</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-3 text-center">Gelombang 1 berakhir dalam 24 Hari</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer internal -->
+            <footer class="mt-10 border-t border-gray-200 pt-6 pb-2 text-center text-sm text-gray-500">
+                <p>&copy; 2026 SPMB SMK Unggulan - Dashboard Admin</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        // Sidebar Toggle for Mobile
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Chart.js Setup
+        document.addEventListener("DOMContentLoaded", function () {
+            const ctx = document.getElementById('registrationChart').getContext('2d');
+
+            // Gradient fill
+            let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(56, 189, 248, 0.5)'); // primary color with opacity
+            gradient.addColorStop(1, 'rgba(56, 189, 248, 0.05)');
+
+            const data = {
+                labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+                datasets: [{
+                    label: 'Pendaftar Baru',
+                    data: [45, 62, 58, 85, 96, 112, 84],
+                    backgroundColor: gradient,
+                    borderColor: '#38BDF8',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#FFFFFF',
+                    pointBorderColor: '#38BDF8',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.4
+                }]
+            };
+
+            const config = {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        tooltip: {
+                            backgroundColor: '#1E3A8A',
+                            titleFont: { family: 'Inter', size: 13 },
+                            bodyFont: { family: 'Inter', size: 14, weight: 'bold' },
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function (context) {
+                                    return context.parsed.y + ' Orang';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#F1F5F9',
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+
+</html>

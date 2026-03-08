@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPMB Online - Pemerintah Kab. Kolaka</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0284C7', // Lebh formal, cerah (Sky Blue -> Light Blue / Cerulean)
+                        secondary: '#FFFFFF',
+                        accent: '#1E3A8A', // Dark Blue - warna pemerintahan
+                        govred: '#DC2626', // Untuk aksen keberanian/formal
+                        neutralbg: '#F8FAFC',
+                        gold: '#F59E0B'
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hide scrollbar for gallery */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-neutralbg text-gray-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Top Government Banner -->
+    <div class="bg-accent text-white py-1.5 fixed w-full z-[60] top-0 border-b border-blue-900 shadow-sm">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center text-xs lg:text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-building-columns text-yellow-400"></i>
+                <span>Pemerintah Kabupaten Kolaka</span>
+                <span class="hidden sm:inline border-l border-white/30 pl-2 ml-1">Dinas Pendidikan dan Kebudayaan</span>
+            </div>
+            <div class="hidden md:flex items-center gap-4 text-xs">
+                <span><i class="fa-solid fa-phone mr-1"></i> Call Center: 1500-123</span>
+                <span><i class="fa-regular fa-envelope mr-1"></i> dikbud@kolakakab.go.id</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-secondary shadow-md fixed w-full z-50 transition-all duration-300 top-[32px] lg:top-[36px]"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+
+                <!-- Logos -->
+                <div class="flex items-center gap-3">
+                    <img src="logo_kolaka.png" alt="Logo Kolaka" class="h-12 w-auto object-contain drop-shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg"
+                        alt="Tut Wuri Handayani" class="h-10 w-auto object-contain">
+                    <div class="hidden lg:flex flex-col ml-2 border-l-2 border-gray-200 pl-3">
+                        <span class="font-poppins font-bold text-lg text-accent leading-tight">SPMB Online</span>
+                        <span class="font-inter font-medium text-xs text-primary leading-tight">Kabupaten Kolaka</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#home" class="text-gray-700 hover:text-primary font-semibold transition-colors">Beranda</a>
+                    <a href="#pimpinan"
+                        class="text-gray-700 hover:text-primary font-semibold transition-colors">Profil</a>
+                    <a href="#info"
+                        class="text-gray-700 hover:text-primary font-semibold transition-colors">Informasi</a>
+                    <a href="#flow" class="text-gray-700 hover:text-primary font-semibold transition-colors">Alur</a>
+                    <a href="registration.html"
+                        class="bg-accent hover:bg-blue-900 text-white px-6 py-2.5 rounded-lg font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 register-btn border-b-4 border-blue-900 hover:border-blue-950 flex items-center gap-2">
+                        <i class="fa-regular fa-id-badge"></i> Daftar Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-accent focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home"
+                    class="block px-3 py-2 text-gray-700 hover:text-primary font-medium hover:bg-gray-50 rounded-lg">Beranda</a>
+                <a href="#pimpinan"
+                    class="block px-3 py-2 text-gray-700 hover:text-primary font-medium hover:bg-gray-50 rounded-lg">Profil
+                    Pimpinan</a>
+                <a href="#info"
+                    class="block px-3 py-2 text-gray-700 hover:text-primary font-medium hover:bg-gray-50 rounded-lg">Informasi</a>
+                <a href="#flow"
+                    class="block px-3 py-2 text-gray-700 hover:text-primary font-medium hover:bg-gray-50 rounded-lg">Alur</a>
+                <div class="pt-4">
+                    <a href="registration.html"
+                        class="block text-center bg-accent text-white px-4 py-3 rounded-lg font-medium shadow register-btn border-b-4 border-blue-900">Daftar
+                        Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-40 pb-20 lg:pt-48 lg:pb-28 overflow-hidden relative">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5"
+            style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%231e3a8a\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E'); z-index: -1;">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-accent font-bold text-sm mb-6 border border-blue-200">
+                        <i class="fa-solid fa-landmark text-primary"></i> Program Resmi Dinas Pendidikan
+                    </div>
+                    <h1
+                        class="text-4xl lg:text-5xl font-extrabold text-accent leading-tight mb-4 uppercase tracking-wide">
+                        Seleeksi penerimaan<br>Murid Baru <span class="text-gold">(SPMB)</span>
+                    </h1>
+                    <h2 class="text-xl lg:text-2xl font-bold text-primary mb-6">
+                        Tahun Ajaran 2026/2027<br>Kabupaten Kolaka
+                    </h2>
+                    <p
+                        class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg border-l-4 border-gold pl-4 bg-white/50 py-2 rounded-r-lg">
+                        Mewujudkan pendidikan yang berkualitas, transparan, dan merata untuk seluruh putra-putri daerah
+                        Kabupaten Kolaka. Mari bergabung untuk masa depan yang lebih cerah.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="registration.html"
+                            class="bg-accent hover:bg-blue-900 text-white px-8 py-4 rounded-lg font-medium transition-all shadow-lg text-center transform hover:-translate-y-1 register-btn border-b-4 border-blue-900 flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                            <i class="fa-solid fa-file-pen text-lg"></i> Mulai Pendaftaran
+                        </a>
+                        <a href="#panduan"
+                            class="bg-white hover:bg-gray-50 text-accent border border-gray-300 px-8 py-4 rounded-lg font-bold transition-all text-center flex items-center justify-center gap-2 uppercase tracking-wider text-sm shadow-sm">
+                            <i class="fa-solid fa-book-open"></i> Unduh Panduan (PDF)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative fade-in hidden lg:block" style="animation-delay: 0.2s;">
+                    <!-- Hero Image Composition -->
+                    <div
+                        class="absolute inset-0 bg-accent rounded-3xl transform rotate-3 scale-105 -z-10 shadow-xl opacity-20">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary rounded-3xl transform -rotate-2 scale-105 -z-10 shadow-xl opacity-50">
+                    </div>
+
+                    <img src="schol.jpeg" alt="Siswa SD/SMP Belajar"
+                        class="rounded-3xl shadow-2xl object-cover h-[450px] w-full border-4 border-white">
+
+                    <!-- Floating Stat -->
+                    <div
+                        class="absolute -bottom-6 -left-8 bg-white p-5 rounded-2xl shadow-xl flex items-center gap-4 border border-gray-100">
+                        <div
+                            class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center text-primary text-2xl">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Terintegrasi dengan</p>
+                            <p class="font-bold text-accent text-xl">250+ Sekolah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="pimpinan" class="py-16 bg-white border-y border-gray-100 relative overflow-hidden">
+        <!-- Batik / Ornamen Background -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-gold/10 rounded-full filter blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold font-bold tracking-widest uppercase text-sm mb-2 block">Pimpinan Daerah</span>
+                <h2 class="text-3xl font-bold text-accent mb-4">Pemerintah Kabupaten Kolaka</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 px-4 lg:px-12">
+                <!-- Wakil Bupati -->
+                <div class="flex flex-col items-center group pt-8 md:pt-12">
+                    <div class="relative w-48 h-56 mb-4">
+                        <div
+                            class="absolute inset-0 bg-accent rounded-t-full transform scale-105 translate-y-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                            alt="Wakil Bupati Kolaka"
+                            class="w-full h-full object-cover object-top rounded-t-full border-4 border-white shadow-lg relative z-10 grayscale-[20%] group-hover:grayscale-0 transition-all">
+                        <!-- PDU Badge -->
+                        <div
+                            class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-10 h-10 bg-gold rounded-full border-2 border-white flex items-center justify-center text-white z-20 shadow-sm">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <h3 class="font-bold text-accent text-lg">H. Muhammad Jayadin, S.E., M.E.</h3>
+                        <p class="text-sm font-semibold text-primary uppercase tracking-wide">Wakil Bupati Kolaka</p>
+                    </div>
+                </div>
+
+                <!-- Bupati (Center, Larger) -->
+                <div class="flex flex-col items-center group scale-105 z-10">
+                    <div class="relative w-56 h-64 mb-4">
+                        <div
+                            class="absolute inset-0 bg-gold rounded-t-full transform scale-105 translate-y-3 opacity-20 group-hover:opacity-30 transition-opacity">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                            alt="Bupati Kolaka"
+                            class="w-full h-full object-cover object-top rounded-t-full border-[6px] border-white shadow-xl relative z-10 grayscale-[10%] group-hover:grayscale-0 transition-all">
+                        <!-- PDU Badge -->
+                        <div
+                            class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-12 h-12 bg-gold rounded-full border-2 border-white flex items-center justify-center text-white z-20 shadow-md">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="text-center mt-5 bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-50">
+                        <h3 class="font-bold text-accent text-xl">H. Ahmad Safei, S.H., M.H.</h3>
+                        <p class="text-sm font-bold text-primary uppercase tracking-wider">Bupati Kolaka</p>
+                    </div>
+                </div>
+
+                <!-- Kepala Dinas Pendidikan -->
+                <div class="flex flex-col items-center group pt-8 md:pt-12">
+                    <div class="relative w-48 h-56 mb-4">
+                        <div
+                            class="absolute inset-0 bg-primary rounded-t-full transform scale-105 translate-y-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                            alt="Kepala Dinas Pendidikan"
+                            class="w-full h-full object-cover object-top rounded-t-full border-4 border-white shadow-lg relative z-10 grayscale-[20%] group-hover:grayscale-0 transition-all">
+                        <!-- PGRI/Korpri Badge -->
+                        <div
+                            class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-10 h-10 bg-accent rounded-full border-2 border-white flex items-center justify-center text-white z-20 shadow-sm text-xs font-bold">
+                            Kadis
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <h3 class="font-bold text-accent text-lg">Drs. H. Abdul Haris, M.Pd</h3>
+                        <p class="text-sm font-semibold text-primary uppercase tracking-wide">Kepala Dinas Pendidikan
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="py-12 bg-accent relative overflow-hidden border-t-4 border-gold">
+        <div class="absolute inset-0 opacity-10"
+            style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-2xl lg:text-3xl font-bold text-white mb-8">Batas Waktu Pendaftaran Gelombang 1:</h2>
+            <div class="flex justify-center gap-4 sm:gap-8">
+                <div class="bg-white rounded-lg p-4 sm:p-6 w-20 sm:w-28 border-b-4 border-gray-300 shadow-lg">
+                    <div id="days" class="text-3xl sm:text-4xl font-extrabold text-accent mb-1">00</div>
+                    <div class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Hari</div>
+                </div>
+                <div class="bg-white rounded-lg p-4 sm:p-6 w-20 sm:w-28 border-b-4 border-gray-300 shadow-lg">
+                    <div id="hours" class="text-3xl sm:text-4xl font-extrabold text-accent mb-1">00</div>
+                    <div class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Jam</div>
+                </div>
+                <div class="bg-white rounded-lg p-4 sm:p-6 w-20 sm:w-28 border-b-4 border-gray-300 shadow-lg">
+                    <div id="minutes" class="text-3xl sm:text-4xl font-extrabold text-accent mb-1">00</div>
+                    <div class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Menit</div>
+                </div>
+                <div class="bg-white rounded-lg p-4 sm:p-6 w-20 sm:w-28 border-b-4 border-gray-300 shadow-lg">
+                    <div id="seconds" class="text-3xl sm:text-4xl font-extrabold text-govred mb-1">00</div>
+                    <div class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider">Detik</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Information Cards -->
+    <section id="info" class="py-20 bg-neutralbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary font-bold tracking-widest uppercase text-sm mb-2 block">Panduan Resmi</span>
+                <h2 class="text-3xl font-bold text-accent mb-4">Informasi Pendaftaran</h2>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600">Pelajari segala kebutuhan dan jadwal untuk proses penerimaan siswa baru tahun
+                    ini sesuai petunjuk teknis Dinas Pendidikan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Requirements -->
+                <div
+                    class="bg-white rounded-xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-primary group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-accent mb-4">Persyaratan Dokumen</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span>Lulusan SD/SMP/Sederajat</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span>Scan Kartu Keluarga (KK) Kolaka</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span>Scan Akta Kelahiran</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span>Pas Foto Berwarna terbaru</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Schedule -->
+                <div
+                    class="bg-white rounded-xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-gold group">
+                    <div
+                        class="w-16 h-16 bg-yellow-50 rounded-full flex items-center justify-center text-gold text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="fa-regular fa-calendar-days"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-accent mb-4">Jadwal SPMB</h3>
+                    <ul class="space-y-4 text-sm text-gray-600">
+                        <li class="flex justify-between border-b border-gray-100 pb-2">
+                            <span>Pendaftaran Online</span> <span class="font-bold text-accent">1 - 30 Juni</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-100 pb-2">
+                            <span>Verifikasi Berkas</span> <span class="font-bold text-accent">5 - 10 Juli</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-100 pb-2">
+                            <span>Pengumuman Hasil</span> <span class="font-bold text-accent">15 Juli</span>
+                        </li>
+                        <li class="flex justify-between pb-2">
+                            <span>Daftar Ulang</span> <span class="font-bold text-accent">16 - 20 Juli</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Jalur Pendaftaran -->
+                <div
+                    class="bg-white rounded-xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-govred group">
+                    <div
+                        class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center text-govred text-2xl mb-6 group-hover:bg-govred group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-accent mb-4">Jalur Penerimaan</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <div class="w-2 h-2 rounded-full bg-govred mt-1.5 shrink-0"></div>
+                            <div><span class="font-bold text-accent">Zonasi (Min 50%)</span> - Berdasarkan jarak
+                                domisili.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0"></div>
+                            <div><span class="font-bold text-accent">Afirmasi (Min 15%)</span> - Kurang mampu &
+                                disabilitas.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0"></div>
+                            <div><span class="font-bold text-accent">Perpindahan T.O. (Maks 5%)</span></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-2 h-2 rounded-full bg-green-500 mt-1.5 shrink-0"></div>
+                            <div><span class="font-bold text-accent">Prestasi</span> - Sisa kuota Akademik/Non.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Flow (Horizontal Timeline) -->
+    <section id="flow" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-accent mb-4">Alur Pendaftaran Online</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600">Sistem pendaftaran dirancang transparan dan terintegrasi untuk memudahkan
+                    masyarakat Kabupaten Kolaka.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative py-10">
+                <!-- Line -->
+                <div class="hidden md:block absolute top-[45px] left-0 w-full h-1.5 bg-gray-100 rounded-full">
+                    <div class="h-full bg-primary rounded-full transition-all duration-1000 w-full"
+                        style="width: 50%; background: linear-gradient(90deg, #0284C7 0%, #1E3A8A 100%);"></div>
+                </div>
+
+                <div class="grid md:grid-cols-5 gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto bg-accent text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg mb-6 relative z-10 transition-transform group-hover:scale-110 border-4 border-white">
+                            1
+                        </div>
+                        <h4 class="font-bold text-accent mb-2">Daftar Online</h4>
+                        <p class="text-xs text-gray-500">Isi NIK dan formulir pendaftaran digital dengan benar.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg mb-6 relative z-10 transition-transform group-hover:scale-110 border-4 border-white">
+                            2
+                        </div>
+                        <h4 class="font-bold text-accent mb-2">Terima ID</h4>
+                        <p class="text-xs text-gray-500">Dapatkan ID Registrasi & Cetak Bukti Pendaftaran.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto bg-white border-[5px] border-primary text-primary rounded-full flex items-center justify-center text-xl font-bold mb-6 relative z-10 transition-transform group-hover:scale-110">
+                            3
+                        </div>
+                        <h4 class="font-bold text-accent mb-2">Verifikasi Sekolah</h4>
+                        <p class="text-xs text-gray-500">Bawa berkas fisik ke sekolah tujuan untuk divalidasi.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto bg-white border-[5px] border-gray-200 text-gray-400 rounded-full flex items-center justify-center text-xl font-bold mb-6 relative z-10 transition-transform group-hover:scale-110">
+                            4
+                        </div>
+                        <h4 class="font-bold text-gray-500 mb-2">Proses Seleksi</h4>
+                        <p class="text-xs text-gray-500">Sistem melakukan perankingan otomatis sesuai jalur.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto bg-white border-[5px] border-gray-200 text-gray-400 rounded-full flex items-center justify-center text-xl font-bold mb-6 relative z-10 transition-transform group-hover:scale-110">
+                            5
+                        </div>
+                        <h4 class="font-bold text-gray-500 mb-2">Pengumuman</h4>
+                        <p class="text-xs text-gray-500">Hasil seleksi diumumkan secara transparan di portal ini.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="registration.html"
+                    class="inline-flex items-center gap-2 bg-primary hover:bg-accent text-white px-8 py-3 rounded-lg font-bold transition-all shadow-md mt-4 text-sm uppercase tracking-wider">
+                    Daftar Sekarang <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Center -->
+    <section class="py-16 bg-neutralbg border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="bg-gradient-to-r from-accent to-blue-900 rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between p-8 md:p-12 relative">
+                <!-- Watermark -->
+                <i class="fa-solid fa-headset absolute -right-10 -top-10 text-[15rem] text-white opacity-5"></i>
+
+                <div class="text-white relative z-10 md:w-2/3 mb-8 md:mb-0 text-center md:text-left">
+                    <h2 class="text-3xl font-bold mb-4">Pusat Bantuan SPMB</h2>
+                    <p class="text-blue-100 max-w-xl text-sm leading-relaxed mb-6 border-l-2 border-gold pl-4">
+                        Mengalami kendala saat pendaftaran? Posko Pelayanan SPMB Dinas Pendidikan dan Kebudayaan
+                        Kabupaten Kolaka siap membantu Anda selama jam kerja (08:00 - 15:00 WITA).
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-6">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm shadow border border-white/30">
+                                <i class="fa-solid fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-blue-200 uppercase tracking-widest font-bold">Call Center</p>
+                                <p class="text-lg font-extrabold text-gold">1500-123</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 bg-[#25D366]/20 rounded-full flex items-center justify-center backdrop-blur-sm shadow border border-[#25D366]/50 text-[#25D366]">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-blue-200 uppercase tracking-widest font-bold">WhatsApp Helpdesk
+                                </p>
+                                <p class="text-lg font-bold">0812-3456-7890</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 shrink-0">
+                    <a href="#"
+                        class="bg-white text-accent hover:bg-gold hover:text-white hover:border-gold border-2 border-white px-8 py-4 rounded-xl font-bold transition-all flex items-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-comments"></i> Hubungi Bantuan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0B1B3D] text-white pt-16 pb-8 border-t-[6px] border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="logo_kolaka.png" alt="Kolaka" class="h-14">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg"
+                            alt="Tut Wuri Handayani" class="h-12">
+                    </div>
+                    <h3 class="font-poppins font-bold text-xl text-white mb-2">Pemerintah Kabupaten Kolaka</h3>
+                    <p class="font-semibold text-primary mb-4">Dinas Pendidikan dan Kebudayaan</p>
+                    <p class="text-gray-400 max-w-sm text-sm leading-relaxed mb-6">
+                        Penyelenggara layanan Pendaftaran Peserta Didik Baru (SPMB) terpusat, transparan, dan akuntabel
+                        untuk seluruh sekolah dasar dan menengah di wilayah Kabupaten Kolaka.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-blue-800 pb-2 inline-block">Menu Cepat</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home"
+                                class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i
+                                    class="fa-solid fa-angle-right text-xs"></i> Portal Utama</a></li>
+                        <li><a href="#pimpinan"
+                                class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i
+                                    class="fa-solid fa-angle-right text-xs"></i> Profil Pimpinan</a></li>
+                        <li><a href="#info"
+                                class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i
+                                    class="fa-solid fa-angle-right text-xs"></i> Juknis SPMB Download</a></li>
+                        <li><a href="admin-login.html"
+                                class="text-gray-400 hover:text-gold transition-colors flex items-center gap-2 mt-4 font-bold"><i
+                                    class="fa-solid fa-lock text-xs"></i> Login Admin Sekolah</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-blue-800 pb-2 inline-block">Informasi Kontak</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
+                            <span>Kompleks Perkantoran Pemda Kolaka, Jl. Merdeka No. 1, Kolaka, Sulawesi Tenggara</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-primary"></i>
+                            <span>Call Center: 1500-123</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-primary"></i>
+                            <span>dikbud@kolakakab.go.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-blue-900/50 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p class="text-gray-500 mb-4 md:mb-0">
+                    &copy; 2026 Dinas Pendidikan dan Kebudayaan Kabupaten Kolaka. Hak cipta dilindungi undang-undang.
+                </p>
+                <div class="flex gap-4 text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <span class="text-gray-700">|</span>
+                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.remove('shadow-md');
+            } else {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Countdown Timer
+        const countDownDate = new Date("Jun 30, 2026 23:59:59").getTime();
+        const timer = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+
+                // Disable register buttons
+                const regBtns = document.querySelectorAll('.register-btn');
+                regBtns.forEach(btn => {
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    btn.classList.remove('hover:bg-blue-900', 'hover:-translate-y-0.5', 'hover:shadow-lg');
+                    btn.href = "#";
+                    btn.innerHTML = "Pendaftaran Ditutup";
+                });
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+    </script>
+</body>
+
+</html>

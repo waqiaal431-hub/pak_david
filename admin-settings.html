@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan SPMB - SMK Unggulan</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#38BDF8',
+                        secondary: '#FFFFFF',
+                        accent: '#1E3A8A',
+                        neutralbg: '#F1F5F9',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-neutralbg text-gray-800 antialiased min-h-screen flex overflow-hidden">
+
+    <!-- Mobile overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-20 hidden lg:hidden"
+        onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="bg-accent text-white w-64 flex-shrink-0 fixed inset-y-0 left-0 transform -translate-x-full lg:relative lg:translate-x-0 z-30 flex flex-col transition-transform duration-300 shadow-2xl">
+        <!-- Logo -->
+        <div class="h-20 flex items-center gap-3 px-6 border-b border-blue-900">
+            <div
+                class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-poppins font-bold text-xl tracking-wide">Admin SPMB</span>
+        </div>
+
+        <!-- Links -->
+        <nav class="flex-grow py-6 px-4 space-y-2 overflow-y-auto custom-scrollbar">
+            <p class="px-2 text-xs font-semibold text-blue-300 uppercase tracking-wider mb-2">Menu Utama</p>
+
+            <a href="admin-dashboard.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dasbor
+            </a>
+
+            <a href="admin-applicants.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-users w-5 text-center"></i> Data Pendaftar
+            </a>
+
+            <a href="admin-manual.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-user-plus w-5 text-center"></i> Daftar Manual
+            </a>
+
+            <p class="px-2 text-xs font-semibold text-blue-300 uppercase tracking-wider mt-6 mb-2">Sistem</p>
+
+            <a href="admin-reports.html"
+                class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-file-invoice w-5 text-center"></i> Laporan
+            </a>
+
+            <a href="admin-settings.html"
+                class="flex items-center gap-3 px-4 py-3 bg-primary/20 text-primary rounded-xl font-medium transition-colors border border-primary/30">
+                <i class="fa-solid fa-gear w-5 text-center"></i> Pengaturan
+            </a>
+        </nav>
+
+        <!-- User profile -->
+        <div class="p-4 border-t border-blue-900">
+            <div class="flex items-center gap-3 mb-4 px-2">
+                <img src="https://ui-avatars.com/api/?name=Admin+SPMB&background=38BDF8&color=fff" alt="Admin"
+                    class="w-10 h-10 rounded-full border-2 border-white/20">
+                <div>
+                    <p class="text-sm font-bold text-white">Super Admin</p>
+                    <p class="text-xs text-blue-300">admin@smk-unggulan</p>
+                </div>
+            </div>
+            <a href="admin-login.html"
+                class="flex items-center gap-3 px-4 py-2 text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-lg font-medium transition-colors w-full">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Keluar
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-neutralbg">
+
+        <!-- Top Header -->
+        <header class="h-20 bg-white shadow-sm flex items-center justify-between px-6 lg:px-8 z-10 shrink-0">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 hover:text-accent focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold text-accent hidden sm:block">Pengaturan Sistem</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-primary hover:bg-accent text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors shadow flex items-center gap-2">
+                    <i class="fa-solid fa-save"></i> Simpan Perubahan
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 custom-scrollbar">
+
+            <div class="max-w-4xl mx-auto space-y-6">
+
+                <!-- Status Pendaftaran & Gelombang -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-accent text-lg mb-6 flex items-center gap-2"><i
+                            class="fa-solid fa-power-off text-primary"></i> Status Pendaftaran Aktif</h3>
+
+                    <div
+                        class="flex flex-col sm:flex-row items-center justify-between p-5 bg-gray-50 rounded-xl border border-gray-200 gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm border border-gray-100"
+                                id="status-icon">
+                                <i class="fa-solid fa-globe text-green-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Pendaftaran Online</h4>
+                                <p class="text-sm text-gray-500" id="status-text">Status saat ini: <span
+                                        class="text-green-600 font-bold">DIBUKA</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Toggle Switch -->
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-medium text-gray-600" id="toggle-label-off">Tutup</span>
+                            <button id="toggle-status" type="button"
+                                class="relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-green-500 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                                role="switch" aria-checked="true" onclick="toggleRegistration()">
+                                <span class="sr-only">Buka Pendaftaran</span>
+                                <span aria-hidden="true" id="toggle-knob"
+                                    class="translate-x-7 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                            </button>
+                            <span class="text-sm font-medium text-green-600" id="toggle-label-on">Buka</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konfigurasi Jadwal & Kuota -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-accent text-lg mb-6 flex items-center gap-2"><i
+                            class="fa-solid fa-calendar-alt text-primary"></i> Konfigurasi Jalur & Jadwal</h3>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Jadwal -->
+                        <div class="space-y-4">
+                            <h4 class="font-medium text-gray-800 border-b border-gray-100 pb-2 mb-4">Periode Pendaftaran
+                                Gelombang 1</h4>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Mulai
+                                    Pendaftaran</label>
+                                <input type="date" value="2026-06-01"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Tutup
+                                    Pendaftaran</label>
+                                <input type="date" value="2026-06-30"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Pengumuman
+                                    Hasil</label>
+                                <input type="date" value="2026-07-15"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Kuota -->
+                        <div class="space-y-4">
+                            <h4 class="font-medium text-gray-800 border-b border-gray-100 pb-2 mb-4">Pengaturan Kuota
+                            </h4>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Maksimal Kuota Siswa
+                                    Baru</label>
+                                <div class="relative">
+                                    <input type="number" value="1000"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors pl-12 pr-4">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fa-solid fa-users text-gray-400"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Kuota yang ditampilkan di halaman depan (Sisa:
+                                    680)</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tahun Ajaran Aktif</label>
+                                <select
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors bg-white">
+                                    <option value="2026/2027" selected>2026/2027</option>
+                                    <option value="2025/2026">2025/2026</option>
+                                </select>
+                            </div>
+
+                            <div class="pt-4">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" checked
+                                        class="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary">
+                                    <span class="text-sm text-gray-600">
+                                        Tampilkan sisa kuota secara publik di Dashboard calon pendaftar.
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="mt-10 border-t border-gray-200 pt-6 pb-2 text-center text-sm text-gray-500">
+                <p>&copy; 2026 SPMB SMK Unggulan - Dashboard Admin</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        // Sidebar Toggle for Mobile
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Toggle Registration Status
+        let isRegistrationOpen = true;
+        function toggleRegistration() {
+            const btn = document.getElementById('toggle-status');
+            const knob = document.getElementById('toggle-knob');
+            const lblOn = document.getElementById('toggle-label-on');
+            const lblOff = document.getElementById('toggle-label-off');
+            const icon = document.getElementById('status-icon');
+            const statusText = document.getElementById('status-text');
+
+            isRegistrationOpen = !isRegistrationOpen;
+
+            if (isRegistrationOpen) {
+                // Set to ON
+                btn.className = "relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-green-500 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2";
+                knob.className = "translate-x-7 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out";
+
+                lblOn.className = "text-sm font-medium text-green-600";
+                lblOff.className = "text-sm font-medium text-gray-600";
+
+                icon.innerHTML = '<i class="fa-solid fa-globe text-green-500"></i>';
+                statusText.innerHTML = 'Status saat ini: <span class="text-green-600 font-bold">DIBUKA</span>';
+            } else {
+                // Set to OFF
+                btn.className = "relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-300 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2";
+                knob.className = "translate-x-0 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out";
+
+                lblOff.className = "text-sm font-medium text-red-600";
+                lblOn.className = "text-sm font-medium text-gray-600";
+
+                icon.innerHTML = '<i class="fa-solid fa-lock text-gray-400"></i>';
+                statusText.innerHTML = 'Status saat ini: <span class="text-red-500 font-bold">DITUTUP</span>';
+            }
+        }
+    </script>
+</body>
+
+</html>
